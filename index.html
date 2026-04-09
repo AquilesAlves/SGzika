@@ -1,0 +1,132 @@
+<!DOCTYPE html>
+<html lang="pt-BR">
+<head>
+  <meta charset="UTF-8" />
+  <meta name="viewport" content="width=device-width, initial-scale=1.0"/>
+  <title>Estoque ONTs — CKNet</title>
+  <link href="https://fonts.googleapis.com/css2?family=IBM+Plex+Mono:wght@400;500&family=DM+Sans:wght@400;500;600&display=swap" rel="stylesheet"/>
+  <link rel="stylesheet" href="style.css"/>
+</head>
+<body>
+
+<header class="header">
+  <div class="logo-icon">
+    <svg width="18" height="18" viewBox="0 0 24 24" fill="none" stroke="white" stroke-width="2">
+      <rect x="2" y="7" width="20" height="14" rx="2"/>
+      <path d="M16 7V5a2 2 0 0 0-2-2h-4a2 2 0 0 0-2 2v2"/>
+    </svg>
+  </div>
+  <span class="header-title">Estoque ONTs</span>
+  <div class="header-sep"></div>
+  <span class="header-sub">CKNet</span>
+  <div class="header-right">
+    <div class="status-dot"></div>
+    <span class="status-label">Online</span>
+    <button class="btn-theme" id="btn-theme" onclick="toggleTheme()" title="Alternar modo escuro">
+      <svg id="icon-theme" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2">
+        <path d="M21 12.79A9 9 0 1 1 11.21 3 7 7 0 0 0 21 12.79z"/>
+      </svg>
+    </button>
+  </div>
+</header>
+
+<div class="main">
+
+  <!-- MÉTRICAS -->
+  <div class="metrics-row">
+    <div class="metric">
+      <div class="metric-label">Em estoque</div>
+      <div class="metric-value green" id="total-estoque">0</div>
+      <div class="metric-sub">unidades disponíveis</div>
+    </div>
+    <div class="metric">
+      <div class="metric-label">Com técnicos</div>
+      <div class="metric-value blue" id="total-tec">0</div>
+      <div class="metric-sub">unidades em campo</div>
+    </div>
+    <div class="metric">
+      <div class="metric-label">Instaladas</div>
+      <div class="metric-value amber" id="total-inst">0</div>
+      <div class="metric-sub">nos clientes</div>
+    </div>
+  </div>
+
+  <!-- ESTOQUE -->
+  <div>
+    <div class="section-label">Depósito</div>
+    <div class="panel">
+      <div class="panel-head">
+        <span class="panel-title">ONTs disponíveis</span>
+        <button class="btn primary btn-sm" onclick="abrirEntrada()">+ Entrada de aparelhos</button>
+      </div>
+      <div id="stock-list"></div>
+    </div>
+  </div>
+
+  <!-- TÉCNICOS -->
+  <div>
+    <div class="section-label">Técnicos</div>
+    <div class="panel">
+      <div class="panel-head">
+        <span class="panel-title">ONTs por técnico</span>
+      </div>
+      <div class="tec-grid" id="tec-grid"></div>
+    </div>
+  </div>
+
+  <!-- INSTALADAS -->
+  <div>
+    <div class="section-label">Campo</div>
+    <div class="panel">
+      <div class="panel-head">
+        <span class="panel-title">ONTs instaladas nos clientes</span>
+        <span id="inst-count" style="font-size:13px;color:var(--text3);font-family:var(--mono);"></span>
+      </div>
+      <div id="inst-list"></div>
+    </div>
+  </div>
+
+</div>
+
+<!-- MODAL ENTRADA EM LOTE -->
+<div class="entrada-overlay" id="entrada-overlay">
+  <div class="entrada-modal">
+    <h3>Entrada de aparelhos</h3>
+    <p class="entrada-hint">Bipe os aparelhos um a um. Cada leitura é adicionada automaticamente.</p>
+    <div class="entrada-input-wrap">
+      <input type="text" id="entrada-input" placeholder="Aguardando bipagem..." autocomplete="off"/>
+    </div>
+    <div class="entrada-lista" id="entrada-lista">
+      <div class="empty" style="padding:16px">Bipe os aparelhos acima</div>
+    </div>
+    <div class="modal-actions">
+      <button class="btn" onclick="fecharEntrada()">Cancelar</button>
+      <button class="btn primary" id="btn-confirmar-entrada" onclick="confirmarEntrada()" disabled>Confirmar entrada</button>
+    </div>
+  </div>
+</div>
+
+<!-- MODAL MOVIMENTAÇÃO -->
+<div class="modal-overlay" id="modal-overlay">
+  <div class="modal">
+    <div class="modal-title" id="modal-title"></div>
+    <div class="form-group">
+      <label class="form-label">SN do aparelho</label>
+      <select id="modal-sn"></select>
+    </div>
+    <div class="form-group" id="dest-group">
+      <label class="form-label" id="label-dest">Destino</label>
+      <select id="modal-dest"></select>
+    </div>
+    <div class="modal-actions">
+      <button class="btn" onclick="closeModal()">Cancelar</button>
+      <button class="btn primary" onclick="confirmar()">Confirmar</button>
+    </div>
+  </div>
+</div>
+
+<div class="toast" id="toast"></div>
+
+<script src="app.js"></script>
+</body>
+</html>
